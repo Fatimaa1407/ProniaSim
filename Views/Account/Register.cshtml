@@ -1,0 +1,40 @@
+﻿@using Simulation4.ViewModels.Account
+@model RegisterVM
+
+<div>
+    <form asp-controller="Account" asp-action="Register" method="post">
+        <div class="text-danger" asp-validation-summary="All"></div>
+        <div class="mb-3">
+            <label for="exampleInputUsername" class="form-label">Username </label>
+            <input asp-for="Username" type="text" class="form-control" id="exampleInputUsername" >
+            <span class="text-danger" asp-validation-for="Username"></span>
+        </div>
+            <div class="mb-3">
+                <label for="exampleInputName1" class="form-label">Name </label>
+                <input asp-for="Name" type="text" class="form-control" id="exampleInputName1">
+                    <span class="text-danger" asp-validation-for="Name"></span>
+                </div>
+                <div class="mb-3">
+                    <label for="exampleInputSurname1" class="form-label">Surname</label>
+                    <input asp-for="Surname" type="text" class="form-control" id="exampleInputSurname1" >
+                        <span class="text-danger" asp-validation-for="Surname"></span>
+                    </div>
+        <div class="mb-3">
+            <label for="exampleInputEmail1" class="form-label">Email address</label>
+            <input asp-for="Email" type="email" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp">
+           <span class="text-danger" asp-validation-for="Email"></span>
+        </div>
+            <div class="mb-3">
+                <label for="exampleInputPassword1" class="form-label">Password </label>
+                <input asp-for="Password" type="text" class="form-control" id="exampleInputPassword1" >
+                    <span class="text-danger" asp-validation-for="Password"></span>
+                </div>
+                <div class="mb-3">
+                    <label for="exampleInputConfirmPassword1" class="form-label">ConfirmPassword </label>
+                    <input asp-for="ConfirmPassword" type="text" class="form-control" id="exampleInputConfirmPassword1" >
+                        <span class="text-danger" asp-validation-for="ConfirmPassword"></span>
+                    </div>
+        
+        <button type="submit" class="btn btn-primary">Submit</button>
+    </form>
+</div>

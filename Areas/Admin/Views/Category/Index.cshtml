@@ -1,0 +1,56 @@
+﻿@using Simulation4.Models
+@model List<Category>
+<a class="btn btn-primary" asp-controller="Category" asp-action="Create">Create</a>
+<table class="table">
+    <thead>
+        <tr>
+            <th scope="col">#</th>
+            <th scope="col">Name</th>
+          
+            <th scope="col">Deleted status</th>
+            <th scope="col">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (Category category in Model)
+        {
+            
+            <tr>
+                <th scope="row">@category.Id</th>
+                <td>@category.Name</td>
+               
+                <td>
+                    @if (!category.IsDeleted)
+                    {
+                        <p class="text-success">Active</p>
+                    }
+                    else
+                    {
+                        <p class="text-danger">Inactive</p>
+                    }
+                </td>
+                <td>
+                    @if (!category.IsDeleted)
+                    {
+                        <form asp-controller="Category" asp-action="Delete" method="post" asp-route-id="@category.Id">
+                            <button class="btn btn-danger" type="submit">Delete</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <form asp-controller="Category" asp-action="Restore" method="post" asp-route-id="@category.Id">
+                            <button class="btn btn-success" type="submit">Restore</button>
+                        </form>
+                    }
+                   
+                </td>
+                <td>
+                    <a asp-controller="Category" asp-action="Update" asp-route-id="@category.Id" method="post">
+                        <button class="btn btn-warning" type="submit">Update</button>
+                    </a>
+                </td>
+            </tr>
+        }
+         
+    </tbody>
+</table>
